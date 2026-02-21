@@ -1,0 +1,26 @@
+﻿@model ManualAuthProject.Models.Department
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Add New Department</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create">
+                        <div class="form-group mb-3">
+                            <label asp-for="Name" class="control-label font-weight-bold">Department Name</label>
+                            <input asp-for="Name" class="form-control" placeholder="e.g. Headquarters In-charge" required />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+                        <div class="d-grid gap-2 d-md-block">
+                            <button type="submit" class="btn btn-success px-4">Save Unit</button>
+                            <a asp-action="Index" class="btn btn-secondary px-4">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

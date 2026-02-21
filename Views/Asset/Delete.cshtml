@@ -1,0 +1,27 @@
+﻿@model ManualAuthProject.Models.Asset
+
+<div class="container mt-4 text-center">
+    <div class="card shadow-lg border-0 col-md-6 mx-auto">
+        <div class="card-header bg-danger text-white">
+            <h4 class="mb-0"><i class="fas fa-trash-alt"></i> Confirm Asset Disposal</h4>
+        </div>
+        <div class="card-body">
+            <p class="lead">Kya aap is asset ko system se delete/scrap karna chahte hain?</p>
+            <div class="bg-light p-3 rounded mb-4">
+                <h3 class="text-primary">@Model.Name</h3>
+                <p class="mb-0"><strong>Unique ID:</strong> @Model.UniqueAssetId</p>
+                <p><strong>Category:</strong> @Model.Category?.Name</p>
+            </div>
+
+            <div class="alert alert-danger small">
+                <i class="fas fa-exclamation-triangle"></i> <strong>Chetawani:</strong> Is asset ko delete karne se iska poora movement history record khatam ho jayega[cite: 6].
+            </div>
+
+            <form asp-action="Delete">
+                <input type="hidden" asp-for="Id" />
+                <button type="submit" class="btn btn-danger btn-lg px-5">Yes, Delete/Scrap</button>
+                <a asp-action="Index" class="btn btn-outline-secondary btn-lg px-5">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>

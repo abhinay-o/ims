@@ -1,0 +1,62 @@
+﻿@model ManualAuthProject.Models.Asset
+
+<div class="container mt-4">
+    <div class="card shadow border-0 col-md-10 mx-auto">
+        <div class="card-header bg-info text-white">
+            <h5 class="mb-0"><i class="fas fa-edit"></i> Edit Asset: @Model.UniqueAssetId</h5>
+        </div>
+        <div class="card-body">
+            <form asp-action="Edit">
+                <input type="hidden" asp-for="Id" />
+                <input type="hidden" asp-for="UniqueAssetId" />
+                <input type="hidden" asp-for="AssetType" />
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Product Name</label>
+                        <input asp-for="Name" class="form-control" />
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Status</label>
+                        <select asp-for="Status" class="form-control">
+                            <option value="In-Stock">In-Stock</option>
+                            <option value="Distributed">Distributed</option>
+                            <option value="Under-Repair">Under-Repair</option>
+                            <option value="Disposed">Disposed / Scrapped</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Category</label>
+                        <select asp-for="CategoryId" class="form-control" asp-items="ViewBag.CategoryId"></select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Current Location</label>
+                        <select asp-for="DepartmentId" class="form-control" asp-items="ViewBag.DepartmentId"></select>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Warranty Expiry</label>
+                        <input asp-for="WarrantyExpiry" type="date" class="form-control" />
+                    </div>
+                    @if (Model.AssetType == "Consumable")
+                    {
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Total Quantity</label>
+                            <input asp-for="TotalQuantity" class="form-control" />
+                        </div>
+                    }
+                </div>
+
+                <div class="mt-4 border-top pt-3">
+                    <button type="submit" class="btn btn-info px-5">Save Updates</button>
+                    <a asp-action="Index" asp-route-type="@Model.AssetType" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

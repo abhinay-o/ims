@@ -1,0 +1,28 @@
+﻿<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-12 mb-4 text-center">
+            <h3><i class="fas fa-file-invoice text-primary"></i> IMS Report Management Center</h3>
+            <p class="text-muted border-bottom pb-3">Centralized stock-in/out and asset register reports as per departmental standards.</p>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow border-0 text-center p-3 h-100">
+                <div class="display-4 text-success"><i class="fas fa-file-excel"></i></div>
+                <h5 class="mt-3">Asset Register</h5>
+                <p class="small text-muted">Complete audit-ready asset list with unique IDs and warranty info.</p>
+                <a asp-action="ExportAssetRegister" class="btn btn-success mt-auto">Export Excel</a>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card shadow border-0 text-center p-3 h-100">
+                <div class="display-4 text-primary"><i class="fas fa-exchange-alt"></i></div>
+                <h5 class="mt-3">Movement Report</h5>
+                <p class="small text-muted">Tracking of stock-in and stock-out activities across all units.</p>
+                <a asp-controller="Report" asp-action="ExportMovementReport" class="btn btn-primary mt-auto">
+                    <i class="fas fa-download"></i> Download Movement Logs
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

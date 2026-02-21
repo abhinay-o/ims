@@ -1,0 +1,37 @@
+﻿@model ManualAuthProject.Models.Category
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0"><i class="fas fa-exclamation-triangle"></i> Confirm Deletion</h5>
+                </div>
+                <div class="card-body">
+                    <p class="lead">Kya aap waqai is category ko delete karna chahte hain?</p>
+                    <hr />
+                    <dl class="row">
+                        <dt class="col-sm-4">Category Name:</dt>
+                        <dd class="col-sm-8 text-primary font-weight-bold">@Model.Name</dd>
+                    </dl>
+
+                    <div class="alert alert-warning small">
+                        <i class="fas fa-info-circle"></i> <strong>Dhyan dein:</strong> Agar is category se koi Asset juda hua hai, toh delete karne par database error aa sakti hai.
+                    </div>
+
+                    <form asp-action="Delete">
+                        <input type="hidden" asp-for="Id" />
+                        <div class="d-flex justify-content-between mt-4">
+                            <button type="submit" class="btn btn-danger px-4 shadow-sm">
+                                <i class="fas fa-trash-alt"></i> Yes, Delete
+                            </button>
+                            <a asp-action="Index" class="btn btn-secondary px-4 shadow-sm">
+                                <i class="fas fa-times"></i> Cancel
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

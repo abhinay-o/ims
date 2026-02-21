@@ -1,0 +1,55 @@
+﻿@model ManualAuthProject.Models.Asset
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0"><i class="fas fa-plus-circle"></i> Enrollment: New Asset / Consumable</h5>
+        </div>
+        <div class="card-body">
+            <form asp-action="Create">
+                <div class="row mb-3">
+                    <div class="col-md-4">
+                        <label class="form-label font-weight-bold">Asset Type</label>
+                        <select asp-for="AssetType" id="typeSelector" class="form-control border-primary">
+                            <option value="Unique">IT / Non-IT Asset (Unique Tracking)</option>
+                            <option value="Consumable">Consumable Item (Bulk Quantity)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label font-weight-bold">Product Name</label>
+                        <input asp-for="Name" class="form-control" />
+                    </div>
+                    <div class="col-md-4" id="qtyDiv" style="display:none;">
+                        <label class="form-label font-weight-bold">Total Quantity</label>
+                        <input asp-for="TotalQuantity" type="number" class="form-control" value="1" />
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label font-weight-bold">Category</label>
+                        <select asp-for="CategoryId" class="form-control" asp-items="ViewBag.CategoryId"></select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label font-weight-bold">Warranty Expiry</label>
+                        <input asp-for="WarrantyExpiry" type="date" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="mt-4 border-top pt-3">
+                    <button type="submit" class="btn btn-primary px-5 shadow">Save Product</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.getElementById('typeSelector').addEventListener('change', function() {
+            var qtyDiv = document.getElementById('qtyDiv');
+            qtyDiv.style.display = (this.value === 'Consumable') ? 'block' : 'none';
+        });
+    </script>
+}

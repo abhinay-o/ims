@@ -1,0 +1,123 @@
+﻿<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<div class="container-fluid mt-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h3 class="text-dark border-bottom pb-2">
+                <i class="fas fa-chart-line text-primary"></i> Inventory Command Center
+            </h3>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 bg-primary text-white">
+                <div class="card-body py-4">
+                    <h6 class="text-uppercase small fw-bold">Total Assets Enrolled</h6>
+                    <h2 class="display-5 mb-0">@ViewBag.TotalAssets</h2>
+                    <i class="fas fa-boxes fa-3x position-absolute" style="right:20px; top:25px; opacity:0.2;"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 bg-success text-white">
+                <div class="card-body py-4">
+                    <h6 class="text-uppercase small fw-bold">Current Stock at HQ</h6>
+                    <h2 class="display-5 mb-0">@ViewBag.StockAtHQ</h2>
+                    <i class="fas fa-warehouse fa-3x position-absolute" style="right:20px; top:25px; opacity:0.2;"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 bg-warning text-dark">
+                <div class="card-body py-4">
+                    <h6 class="text-uppercase small fw-bold">Distributed / In Field</h6>
+                    <h2 class="display-5 mb-0">@ViewBag.DistributedAssets</h2>
+                    <i class="fas fa-dolly fa-3x position-absolute" style="right:20px; top:25px; opacity:0.2;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-white fw-bold">
+                    <i class="fas fa-pie-chart text-info"></i> Asset Categories Distribution
+                </div>
+                <div class="card-body">
+                    <canvas id="categoryChart" height="300"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm border-0 h-100">
+                <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center">
+                    <span><i class="fas fa-exclamation-triangle text-danger"></i> Real-time Stock Alerts</span>
+                    <span class="badge bg-dark">Threshold: < 10</span>
+                </div>
+                <div class="card-body p-0">
+                    <div class="list-group list-group-flush">
+                        @if (ViewBag.LowStockItems != null && ((IEnumerable<dynamic>)ViewBag.LowStockItems).Any())
+                        {
+                            @foreach (var item in ViewBag.LowStockItems)
+                            {
+                                <div class="list-group-item d-flex justify-content-between align-items-center py-3">
+                                    <div>
+                                        <h6 class="mb-0 fw-bold">@item.Name</h6>
+                                        <small class="text-muted">Category: @item.Category</small>
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="badge @(item.AvailableQuantity <= 5 ? "bg-danger" : "bg-warning text-dark") rounded-pill p-2">
+                                            Only @item.AvailableQuantity Left
+                                        </span>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="p-4 text-center text-muted">
+                                <i class="fas fa-check-circle text-success fa-2x mb-2"></i>
+                                <p class="mb-0">All stock levels are healthy!</p>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="card-footer bg-light text-center">
+                    <a asp-controller="Asset" asp-action="Index" class="small text-decoration-none fw-bold">
+                        View Full Inventory <i class="fas fa-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const ctx = document.getElementById('categoryChart').getContext('2d');
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: @Html.Raw(Json.Serialize(ViewBag.CategoryLabels)),
+            datasets: [{
+                data: @Html.Raw(Json.Serialize(ViewBag.CategoryCounts)),
+                backgroundColor: ['#0d6efd', '#198754', '#ffc107', '#dc3545', '#6610f2', '#6c757d'],
+                borderWidth: 0
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom',
+                    labels: { usePointStyle: true, padding: 20 }
+                }
+            }
+        }
+    });
+</script>
